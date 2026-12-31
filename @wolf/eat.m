@@ -46,7 +46,7 @@ hungry=1;
 eaten=0;
 
 typ=MESSAGES.atype;                                         %extract types of all agents
-rb=find(typ==1);                                            %indices of all mooses
+rb=find(typ(:)==1 & ~MESSAGES.dead(:));                                            %indices of all mooses
 rpos=MESSAGES.pos(rb,:);                                     %extract positions of all mooses
 csep=sqrt((rpos(:,1)-pos(:,1)).^2+(rpos(:,2)-pos(:,2)).^2);  %calculate distance to all mooses
 [d,ind]=min(csep);                                            %d is distance to closest moose, ind is index of that moose
@@ -73,6 +73,7 @@ if d<=spd & length(nrst_old)>0 & dist<=get(agent{get(agt,'packNo')},'range')    
         if npos(1)<ENV_DATA.bm_size&npos(2)<ENV_DATA.bm_size&npos(1)>=1&npos(2)>=1
             %agt.food=cfood+1;           %increase agent food by one unit
             agent{agt.packNo}.food=cfood+1;
+            agent{agt.packNo}.huntTarget=npos;
             agt.pos=npos;               %move agent to position of this moose
             IT_STATS.eaten(N_IT+1)=IT_STATS.eaten(N_IT+1)+1;                %update model statistics
             eaten=1;

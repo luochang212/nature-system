@@ -39,11 +39,21 @@ tic
 
 global N_IT IT_STATS ENV_DATA CONTROL_DATA
 
+if nargin < 4
+    error('Expected size, nm, nw, [np,] nsteps [, fmode, outImages]');
+end
 if nargin == 4
-    fmode=true;
-    outImages=false;
-elseif nargin == 5
-    outImages=false;
+    nsteps = np;
+    np = 1;  % legacy form uses a single pack
+end
+if nargin < 6
+    fmode = true;
+end
+if nargin < 7
+    outImages = false;
+end
+if nsteps < 1 || nsteps ~= fix(nsteps)
+    error('nsteps must be a positive integer');
 end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %MODEL INITIALISATION
@@ -73,11 +83,11 @@ for n_it=1:nsteps                   %the main execution loop
                 CONTROL_DATA.fmode_display_every = CONTROL_DATA.fmode_control(2,test_l);
             end
         end
-        if IT_STATS.tot_r(n_it) == 0             %fastmode convergence - all mooses eaten - all wolves will now die
+        if IT_STATS.tot_r(n_it+1) == 0             %fastmode convergence - all mooses eaten - all wolves will now die
             disp('Fast mode convergence criteria satisfied - no mooses left alive! > ')
             break
         end
-        if IT_STATS.tot_f(n_it) == 0             %fastmode convergence - all wolves starved - mooses will now proliferate unchecked until all vegitation is eaten
+        if IT_STATS.tot_f(n_it+1) == 0             %fastmode convergence - all wolves starved - mooses will now proliferate unchecked until all vegitation is eaten
             disp('Fast mode convergence criteria satisfied - no wolves left alive ! > ')
             break
         end
@@ -94,21 +104,21 @@ disp(strcat('The initial range of wolf pack = ',num2str(initialRange)))
 %{
 % count the average wolf pack range for all iteration
 totalRange = 0;
-for i = 1:nsteps
+for i = 1:n_it
     totalRange = totalRange + IT_STATS.wolfRange(i+1);
 end
 
-averageRange = totalRange / nsteps;
+averageRange = totalRange / n_it;
 disp(strcat('Average size of wolf pack range = ',num2str(averageRange)))
 %}
 
 % count the total number of eaten moose
 totalMoose = 0;
-for i = 1: nsteps
+for i = 1:n_it
     totalMoose = totalMoose + IT_STATS.eaten(i+1);
 end
 
-averageMoose = totalMoose/nsteps;        % average of eaten moose per iteration
+averageMoose = totalMoose/n_it;        % average of eaten moose per iteration
 disp(strcat('Average number of mooses eaten per iteration = ',num2str(averageMoose)))
 
 
@@ -117,12 +127,12 @@ disp(strcat('Average number of mooses eaten per iteration = ',num2str(averageMoo
 % count the proportion of alpha wolf choose posotove feedback mode
 totalPosMode = 0;
 totalMode = 0;
-for i = 1:nsteps
+for i = 1:n_it
     totalPosMode = totalPosMode + IT_STATS.pos_mode(i+1);
     totalMode = totalMode + IT_STATS.ran_mode(i+1) + IT_STATS.pos_mode(i+1);
 end
 
-modePorportion = totalPosMode / totalMode;
+modePorportion = totalPosMode / max(1, totalMode);
 disp(strcat('Proportion of choosing positive feedback mode = ',num2str(modePorportion)))
 
 

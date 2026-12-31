@@ -26,7 +26,7 @@ function [agt,eaten]=eat(agt,cn)
 %    MESSAGE.dead - n x1 array containing ones for agents that have died
 %    in the current iteration
 
-global  IT_STATS N_IT MESSAGES
+global IT_STATS N_IT MESSAGES ENV_DATA
 
 pos=agt.pos;                        %extract current position
 cfood=agt.food;                     %get current agent food level
@@ -35,7 +35,7 @@ hungry=1;
 eaten=0;
 
 typ=MESSAGES.atype;                                         %extract types of all agents
-rb=find(typ==1);                                            %indices of all moose
+rb=find(typ(:)==1 & ~MESSAGES.dead(:));                                            %indices of all moose
 rpos=MESSAGES.pos(rb,:);                                     %extract positions of all moose
 csep=sqrt((rpos(:,1)-pos(:,1)).^2+(rpos(:,2)-pos(:,2)).^2);  %calculate distance to all moose
 [d,ind]=min(csep);                                            %d is distance to closest moose, ind is index of that moose
@@ -64,7 +64,7 @@ if d<=spd&length(nrst)>0    %if there is at least one  moose within the search r
 end
 
 %this function can only use once in per iteration
-agt.food = cfood - 0.5*agt.population;
+agt.food = agt.food - 0.5*agt.population;
 
 %{
 if hungry==1

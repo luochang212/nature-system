@@ -12,6 +12,7 @@ classdef alphaWolf          %declares alphaWolf object
         last_breed;
         population;        %number of regular wolf agents in current wolf pack
         range;             %maximum distance form regular wolve to alphaWolf
+        huntTarget = [];   % last successful hunt, consumed next round
         eaten;             %number of food be eaten in this iteration
     end
     methods                         %note that this class definition mfile contains only the constructor method!

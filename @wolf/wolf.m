@@ -34,11 +34,11 @@ classdef wolf           %declares fox object
                     f.last_breed=[];
                     f.packNo=[];
                     f.migration=[];
-                case 1                         %input is already a fox, so just return!
-                    if (isa(varargin{1},'fox'))
+                case 1                         %input is already a wolf, so just return!
+                    if (isa(varargin{1},'wolf'))
                         f=varargin{1};
                     else
-                        error('Input argument is not a fox')
+                        error('Input argument is not a wolf')
                     end
                 case 7                               %create a new fox (currently the only constructor method used)
                     f.age=varargin{1};               %age of fox object in number of iterations
@@ -49,7 +49,7 @@ classdef wolf           %declares fox object
                     f.packNo=varargin{6};
                     f.migration=varargin{7};
                 otherwise
-                    error('Invalid no. of input arguments for fox')
+                    error('Invalid no. of input arguments for wolf')
             end
         end
     end

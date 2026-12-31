@@ -57,6 +57,9 @@ for i=1:np
             cnt=cnt+1;
             dir=dir+(pi/4);         %if migration not successful, then increment direction by 45 degrees and try again
         end
+        if ~mig
+            npos = aloc(i,:);
+        end
         floc(f,:)=npos;
     end
 end

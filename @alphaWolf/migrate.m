@@ -46,33 +46,13 @@ if eaten == 0
     if mig==1
         agt.pos=npos;                    %update agent memory
         IT_STATS.mig(N_IT+1)=IT_STATS.mig(N_IT+1)+1;    %update model statistics
-        IT_STATS.ran_mode(N_IT+1)=IT_STATS.mig(N_IT+1)+1;    %update model statistics
     end
+    IT_STATS.ran_mode(N_IT+1)=IT_STATS.ran_mode(N_IT+1)+1;
 else
-    % positive feedback
-    % if wolf pack eat some moose in this iteration
-    % and it still want to migrate
-    % alphaWolf will move to the position of one of its wolf
-    % which eat a moose in this iteration
-    for x = 1:length(agent)
-        currAgent = agent{x};
-        if isa(currAgent,'wolf') & currAgent.packNo == cn
-            if currAgent.migration == 1
-                npos = currAgent.pos;
-            end
-        end
-    end
-    
-    % check
-    if npos(1)<ENV_DATA.bm_size & npos(2)<ENV_DATA.bm_size & npos(1)>=1 & npos(2)>=1   %check that alphaWolf has not left edge of model - correct if so.
-        mig=1;
-    end
-    
-    if mig==1
-        agt.pos=npos;                    %update agent memory
-        IT_STATS.mig(N_IT+1)=IT_STATS.mig(N_IT+1)+1;    %update model statistics
-    end
-    IT_STATS.pos_mode(N_IT+1)=IT_STATS.mig(N_IT+1)+1;    %update model statistics
+    % The hunter may since have died. Use the recorded kill location.
+    agt.pos = agt.huntTarget;
+    IT_STATS.mig(N_IT+1)=IT_STATS.mig(N_IT+1)+1;
+    IT_STATS.pos_mode(N_IT+1)=IT_STATS.pos_mode(N_IT+1)+1;    %update model statistics
 end
 %% some changes here
 %update the agent{}

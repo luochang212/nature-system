@@ -21,7 +21,7 @@ last_breed=agt.last_breed;  %length of time since agent last reproduced
 pos=agt.pos;                %current position
 
 if cfood>=flim&last_breed>=tlim  %if food > threshold and age > interval, then create offspring
-   new=wolf(0,cfood/2,pos,PARAM.F_SPD,0);   %new wolf agent
+   new=wolf(0,cfood/2,pos,PARAM.F_SPD,0,agt.packNo,0);   %new wolf agent
    agt.food=cfood/2; %divide food level between 2 agents
    agt.last_breed=0;
    agt.age=age+1;

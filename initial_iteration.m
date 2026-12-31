@@ -1,22 +1,9 @@
 function [agent] = initial_iteration(agent,nf)
 % This a new function to initial the property at the beginning of each iteration
-global MESSAGES PARAM
-
-%% initial alphaWolf.eaten at the beginning of each iteration
-%eaten is the number of moose be eaten at each iteration, this
-%number will be useful to decision making process of migrate.
-for p = 1:length(agent)
-    if isa(agent{p},'alphaWolf')
-        agent{p}.eaten = 0;
-    end
-end
-
-%% initial wolf.migration at the beginning of each iteration
-%wolf.migration
-for q = 1:length(agent)
-    if isa(agent{q},'wolf')
-        agent{q}.migration = 0;
-    end
+global MESSAGES PARAM ENV_DATA N_IT
+if PARAM.GRASS_INTERVAL>0 && mod(N_IT,PARAM.GRASS_INTERVAL)==0
+    mask=ENV_DATA.fertile;
+    ENV_DATA.food(mask)=min(PARAM.GRASS_CAP,ENV_DATA.food(mask)+1);
 end
 
 %% update the alphaWolf.population of wolf pack for each iteration
@@ -40,11 +27,26 @@ for m = 1:length(agent)
     currAgent = agent{m};
     if isa(currAgent,'alphaWolf')
         if currAgent.population <= PARAM.F_SIZE
-            nrange = ceil(PARAM.F_SPD/2 * (1 + nf/5));
+            nrange = ceil(PARAM.F_SPD/2 * (1 + currAgent.population/PARAM.F_SIZE));
         else
             nrange = PARAM.F_SPD;
         end
         currAgent.range = nrange;
         agent{m} = currAgent;
+    end
+end
+
+% Move before hunting, using only the preceding round's information.
+for p = 1:length(agent)
+    if isa(agent{p},'alphaWolf')
+        leader = agent{p};
+        [~,agent] = migrate(leader,p,agent,leader.eaten);
+        agent{p}.eaten = 0;
+        agent{p}.huntTarget = [];
+    end
+end
+for q = 1:length(agent)
+    if isa(agent{q},'wolf')
+        agent{q}.migration = 0;
     end
 end

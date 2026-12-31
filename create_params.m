@@ -26,4 +26,7 @@ global PARAM
     %small wolf pack. big wolf pack and smail wolf pack have different
     %behavior pattern in terms of migrate and breed.
     
-    
+
+PARAM.GRASS_INTERVAL=3; % zero disables regrowth
+PARAM.GRASS_CAP=50;
+PARAM.RESERVE_ROUNDS=5; % food units per post-birth pack member
