@@ -58,16 +58,16 @@ if (fmode==false) || (N_IT==nsteps) || ((fmode==true) && (rem(N_IT , CONTROL_DAT
     end
     
     subplot(3,1,1),cla
-    subplot(3,1,1),plot((1:N_IT+1),nr(1:N_IT+1),col{1});
+    subplot(3,1,1),plot((0:N_IT),nr(1:N_IT+1),col{1});
     subplot(3,1,1),axis([0 nsteps 0 1.1*max(nr)]);
     subplot(3,1,2),cla
-    subplot(3,1,2),plot((1:N_IT+1),nf(1:N_IT+1),col{2});
+    subplot(3,1,2),plot((0:N_IT),nf(1:N_IT+1),col{2});
     subplot(3,1,2),axis([0 nsteps 0 1.1*max(nf)]);
     subplot(3,1,3),cla
-    subplot(3,1,3),plot((1:N_IT+1),eaten(1:N_IT+1),col{3});
+    subplot(3,1,3),plot((0:N_IT),eaten(1:N_IT+1),col{3});
     subplot(3,1,3),axis([0 nsteps 0 y_max]);
     %subplot(4,1,4),cla
-    %subplot(4,1,4),plot((1:N_IT+1),tot_food(1:N_IT+1),'m-');
+    %subplot(4,1,4),plot((0:N_IT),tot_food(1:N_IT+1),'m-');
     %subplot(4,1,4),axis([0 nsteps 0 tot_food(1)]);
     subplot(3,1,1),title('No. live mooses');
     subplot(3,1,2),title('No. live wolves');

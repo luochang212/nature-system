@@ -22,8 +22,10 @@ prev_n=n;   %remember current agent number at the start of this iteration
 %% some changes here
 global MESSAGES PARAM IT_STATS N_IT
 
-%cn=1:n -> cn=n:-1:1
-for cn=n:-1:1
+% Freeze the roster before births. Hunt first, then update packs and surviving moose.
+types = MESSAGES.atype(1:n);
+order = [fliplr(find(types==3)), fliplr(find(types==2)), fliplr(find(types==1))];
+for cn = order
     if MESSAGES.dead(cn)
         continue
     end
