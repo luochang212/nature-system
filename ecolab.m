@@ -1,4 +1,4 @@
-function ecolab(size,nm,nw,np,nsteps,fmode,outImages)
+function ecolab(size,nm,nw,np,nsteps,fmode,outImages,showPlots)
 %% new variables
 %nw - initial number of regular wolf agents in each wolf pack - ecolab.m
 %np - initial number of wolf packs - ecolab.m
@@ -40,7 +40,7 @@ tic
 global N_IT IT_STATS ENV_DATA CONTROL_DATA
 
 if nargin < 4
-    error('Expected size, nm, nw, [np,] nsteps [, fmode, outImages]');
+    error('Expected size, nm, nw, [np,] nsteps [, fmode, outImages, showPlots]');
 end
 if nargin == 4
     nsteps = np;
@@ -51,6 +51,9 @@ if nargin < 6
 end
 if nargin < 7
     outImages = false;
+end
+if nargin < 8
+    showPlots = true;
 end
 if nsteps < 1 || nsteps ~= fix(nsteps)
     error('nsteps must be a positive integer');
@@ -71,7 +74,10 @@ for n_it=1:nsteps                   %the main execution loop
     N_IT=n_it;
     [agent] = initial_iteration(agent,nw);   %a new function to initial the properties we add
     [agent,n]=agnt_solve(agent);     %the function which calls the rules
-    plot_results(agent,nsteps,fmode,outImages); %updates results figures and structures
+    if showPlots || outImages
+        plot_results(agent,nsteps,fmode,outImages);
+    end
+
     %mov(n_it)=getframe(fig3);
     if n<=0                          %if no more agents, then stop simulation
         break
